@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiệm Cơm 61 — Cơm nhà giữa lòng phố</title>
+<meta name="description" content="Tiệm Cơm 61 - quán cơm cho sinh viên và dân văn phòng. Menu đa dạng, giá sinh viên, giao hàng qua Be, Xanh SM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Mali:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF3E4;
+    --paper:#F3E8D2;
+    --ink:#2B2420;
+    --ink-soft:#5B5248;
+    --chili:#C1392B;
+    --chili-dark:#98291D;
+    --turmeric:#F2A93B;
+    --turmeric-dark:#D98D1E;
+    --herb:#4F7A52;
+    --herb-dark:#375A3A;
+    --tray:#E7DFC9;
+    --line: rgba(43,36,32,0.14);
+    --shadow: 0 10px 30px rgba(43,36,32,0.14);
+    --radius: 18px;
+    --font-display: 'Be Vietnam Pro', sans-serif;
+    --font-marker: 'Mali', cursive;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{
+      animation-duration:0.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:0.01ms !important;
+      scroll-behavior:auto !important;
+    }
+  }
+
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--font-display);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  button{ font-family:inherit; cursor:pointer; }
+
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible{
+    outline:3px solid var(--chili);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  .container{
+    width:100%;
+    max-width:1120px;
+    margin-inline:auto;
+    padding-inline:24px;
+  }
+
+  .eyebrow{
+    font-family:var(--font-marker);
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--chili);
+    font-size:0.95rem;
+  }
+
+  h1,h2,h3{
+    font-family:var(--font-display);
+    font-weight:900;
+    line-height:1.08;
+    margin:0.3em 0 0.4em;
+    letter-spacing:-0.01em;
+  }
+
+  h2{ font-size:clamp(1.7rem, 1.2rem + 2vw, 2.5rem); }
+  h3{ font-size:1.15rem; }
+
+  .section{ padding:72px 0; }
+  .section--tight{ padding:48px 0; }
+  .section-head{ max-width:640px; margin-bottom:36px; }
+  .section-head p{ color:var(--ink-soft); font-size:1.05rem; }
+
+  /* ===== Skip link ===== */
+  .skip-link{
+    position:absolute;
+    left:-9999px;
+    top:auto;
+    background:var(--ink);
+    color:var(--cream);
+    padding:12px 20px;
+    border-radius:8px;
+    z-index:200;
+  }
+  .skip-link:focus{
+    left:16px;
+    top:16px;
+  }
+
+  /* ===== Header ===== */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(250,243,228,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow 0.25s ease, padding 0.25s ease;
+  }
+  header.site.scrolled{ box-shadow:0 6px 20px rgba(43,36,32,0.08); }
+
+  .nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-block:14px;
+    gap:16px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:900;
+    font-size:1.3rem;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .brand-badge{
+    width:40px;height:40px;
+    border-radius:12px;
+    background:var(--chili);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--cream);
+    font-family:var(--font-marker);
+    font-weight:800;
+    font-size:1.1rem;
+    flex-shrink:0;
+    transform:rotate(-6deg);
+  }
+
+  nav.primary-nav{
+    display:flex;
+    align-items:center;
+    gap:28px;
+  }
+  nav.primary-nav a{
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.98rem;
+    color:var(--ink-soft);
+    padding:6px 2px;
+    border-bottom:2px solid transparent;
+  }
+  nav.primary-nav a:hover{ color:var(--ink); border-color:var(--turmeric); }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-weight:700;
+    font-size:0.98rem;
+    padding:12px 22px;
+    border-radius:999px;
+    text-decoration:none;
+    border:2px solid transparent;
+    transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--chili); color:#fff; box-shadow:0 6px 16px rgba(193,57,43,0.35); }
+  .btn-primary:hover{ background:var(--chili-dark); }
+  .btn-outline{ background:transparent; color:var(--ink); border-color:var(--ink); }
+  .btn-outline:hover{ background:var(--ink); color:var(--cream); }
+  .btn-herb{ background:var(--herb); color:#fff; }
+  .btn-herb:hover{ background:var(--herb-dark); }
+  .btn-sm{ padding:9px 16px; font-size:0.9rem; }
+
+  .nav-cta{ display:flex; align-items:center; gap:12px; }
+
+  .menu-toggle{
+    display:none;
+    background:none;
+    border:2px solid var(--ink);
+    border-radius:10px;
+    width:44px;height:44px;
+    align-items:center;
+    justify-content:center;
+  }
+  .menu-toggle svg{ width:22px; height:22px; }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    padding-top:56px;
+    padding-bottom:90px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(3rem, 2rem + 4.5vw, 5.2rem);
+    color:var(--ink);
+  }
+  .hero h1 span{
+    color:var(--chili);
+    position:relative;
+    display:inline-block;
+  }
+  .hero-sub{
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    max-width:480px;
+    margin-bottom:28px;
+  }
+  .hero-ctas{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:28px;
+  }
+
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 18px 10px 14px;
+    border-radius:999px;
+    background:var(--paper);
+    border:1.5px dashed var(--ink);
+    font-weight:700;
+    font-size:0.92rem;
+    max-width:100%;
+  }
+  .status-badge .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--herb);
+    flex-shrink:0;
+    box-shadow:0 0 0 4px rgba(79,122,82,0.18);
+  }
+  .status-badge[data-state="busy"] .dot{ background:var(--chili); box-shadow:0 0 0 4px rgba(193,57,43,0.18); }
+  .status-badge[data-state="closed"] .dot{ background:var(--ink-soft); box-shadow:0 0 0 4px rgba(91,82,72,0.18); }
+
+  .hero-art{
+    position:relative;
+    background:var(--paper);
+    border-radius:28px;
+    padding:28px;
+    box-shadow:var(--shadow);
+    transform:rotate(1.5deg);
+  }
+  .hero-art .ticket{
+    background:var(--cream);
+    border-radius:16px;
+    padding:22px;
+    border:1.5px dashed var(--ink);
+  }
+  .hero-art .ticket-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:10px;
+    padding:8px 0;
+    border-bottom:1px solid var(--line);
+    font-weight:600;
+  }
+  .hero-art .ticket-row > span:first-child{ min-width:0; word-break:break-word; }
+  .hero-art .ticket-row:last-child{ border-bottom:none; }
+  .hero-art .ticket-title{
+    font-family:var(--font-marker);
+    font-weight:800;
+    font-size:1.3rem;
+    color:var(--chili);
+    margin-bottom:6px;
+    transform:rotate(-1deg);
+  }
+  .hero-art .price{ color:var(--chili-dark); font-weight:800; flex-shrink:0; }
+  .stamp{
+    position:absolute;
+    top:-14px; right:18px;
+    background:var(--turmeric);
+    color:var(--ink);
+    font-family:var(--font-marker);
+    font-weight:800;
+    padding:8px 16px;
+    border-radius:999px;
+    transform:rotate(8deg);
+    box-shadow:var(--shadow);
+    font-size:0.95rem;
+  }
+
+  /* ===== Why us ===== */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .why-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:28px;
+    border:1px solid var(--line);
+  }
+  .why-card .icon{
+    width:52px;height:52px;
+    border-radius:14px;
+    background:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+    font-size:1.5rem;
+  }
+  .why-card p{ color:var(--ink-soft); margin:0; }
+
+  /* ===== Menu ===== */
+  .menu-tabs{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:32px;
+    border-bottom:2px solid var(--line);
+    padding-bottom:14px;
+  }
+  .menu-tab{
+    background:transparent;
+    border:2px solid var(--ink);
+    border-radius:999px;
+    padding:9px 18px;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--ink);
+  }
+  .menu-tab[aria-selected="true"]{
+    background:var(--ink);
+    color:var(--cream);
+  }
+  .menu-tab:hover{ background:var(--turmeric); border-color:var(--turmeric-dark); }
+
+  .menu-panel{ display:none; }
+  .menu-panel.is-active{ display:block; }
+
+  .dish-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .dish-card{
+    position:relative;
+    background:var(--cream);
+    border:1.5px dashed rgba(43,36,32,0.35);
+    border-radius:14px;
+    padding:20px 20px 18px;
+    -webkit-mask-image: radial-gradient(circle 5px at 0 22px, transparent 5px, black 5.5px), radial-gradient(circle 5px at 100% 22px, transparent 5px, black 5.5px);
+    mask-image: radial-gradient(circle 5px at 0 22px, transparent 5px, black 5.5px), radial-gradient(circle 5px at 100% 22px, transparent 5px, black 5.5px);
+  }
+  .dish-card .hot{
+    position:absolute;
+    top:-10px; left:16px;
+    background:var(--chili);
+    color:#fff;
+    font-family:var(--font-marker);
+    font-weight:700;
+    font-size:0.78rem;
+    padding:3px 12px;
+    border-radius:999px;
+    transform:rotate(-4deg);
+  }
+  .dish-card h3{ margin:6px 0 6px; }
+  .dish-card p{
+    color:var(--ink-soft);
+    font-size:0.92rem;
+    margin:0 0 14px;
+    min-height:2.7em;
+  }
+  .dish-card .price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:12px;
+    border-top:1px dashed var(--line);
+  }
+  .dish-card .price{
+    font-family:var(--font-marker);
+    font-weight:800;
+    color:var(--chili-dark);
+    font-size:1.15rem;
+  }
+
+  /* ===== Menu list (compact rows, like the real menu board) ===== */
+  .menu-note{
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:0.92rem;
+    margin:-10px 0 22px;
+  }
+  .menu-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 40px;
+  }
+  .menu-list--highlight .menu-item{ background:var(--paper); border-radius:10px; padding:12px 14px; border-bottom:none; margin-bottom:8px; }
+  .menu-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:14px;
+    padding:11px 2px;
+    border-bottom:1px dashed var(--line);
+  }
+  .menu-item .name{ font-weight:600; min-width:0; word-break:break-word; }
+  .menu-item .tag{
+    display:inline-block;
+    margin-left:8px;
+    font-family:var(--font-marker);
+    font-weight:700;
+    font-size:0.72rem;
+    color:#fff;
+    background:var(--chili);
+    padding:2px 9px;
+    border-radius:999px;
+    transform:translateY(-1px);
+    vertical-align:middle;
+  }
+  .menu-item .price{
+    font-family:var(--font-marker);
+    font-weight:800;
+    color:var(--chili-dark);
+    font-size:1.05rem;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+
+  .topping-block{
+    margin-top:44px;
+    background:var(--paper);
+    border-radius:28px;
+    padding:32px 34px;
+  }
+  .topping-block h3{
+    font-size:1.3rem;
+    margin:0 0 18px;
+  }
+  .topping-block .menu-list{ gap:0 48px; }
+  .topping-block .menu-item{ border-bottom-color:rgba(43,36,32,0.2); }
+
+  @media (max-width: 640px){
+    .menu-list{ grid-template-columns:1fr; }
+    .topping-block .menu-list{ grid-template-columns:1fr; }
+  }
+
+  /* ===== Combo ===== */
+  .combo-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .combo-card{
+    border-radius:var(--radius);
+    padding:32px;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .combo-card.student{ background:linear-gradient(135deg, var(--herb), var(--herb-dark)); }
+  .combo-card.office{ background:linear-gradient(135deg, var(--chili), var(--chili-dark)); }
+  .combo-card .eyebrow2{
+    font-family:var(--font-marker);
+    font-weight:700;
+    opacity:0.9;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    font-size:0.9rem;
+  }
+  .combo-card h3{ color:#fff; font-size:1.6rem; margin:6px 0 12px; }
+  .combo-card ul{ margin:0 0 20px; padding-left:20px; }
+  .combo-card li{ margin-bottom:6px; }
+  .combo-price{
+    font-family:var(--font-marker);
+    font-size:1.8rem;
+    font-weight:800;
+  }
+  .combo-price small{ font-size:0.95rem; font-weight:600; opacity:0.85; }
+
+  /* ===== Address ===== */
+  .address-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    align-items:stretch;
+  }
+  .address-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:30px;
+  }
+  .info-row{
+    display:flex;
+    gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .info-row:last-child{ border-bottom:none; }
+  .info-row .ic{
+    width:38px;height:38px;
+    border-radius:10px;
+    background:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .info-row .ic svg{ width:20px;height:20px; }
+  .info-row strong{ display:block; font-size:0.95rem; }
+  .info-row span{ color:var(--ink-soft); font-size:0.92rem; }
+
+  .map-wrap{
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+    min-height:280px;
+    background:var(--tray);
+  }
+  .map-wrap iframe{ width:100%; height:100%; min-height:280px; border:0; }
+
+  /* ===== Contact ===== */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+  }
+  .contact-card{
+    background:var(--cream);
+    border:1.5px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 20px;
+    text-align:center;
+    text-decoration:none;
+    color:var(--ink);
+    transition:transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .contact-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--ink);
+    box-shadow:var(--shadow);
+  }
+  .contact-card .ic{
+    width:56px;height:56px;
+    border-radius:16px;
+    margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .contact-card .ic svg{ width:26px; height:26px; }
+  .contact-card.phone .ic{ background:#E8F2E9; color:var(--herb-dark); }
+  .contact-card.zalo .ic{ background:#E5F2FB; color:#0068FF; }
+  .contact-card.fb .ic{ background:#E7EEFB; color:#1877F2; }
+  .contact-card.be .ic{ background:#FDECE9; color:var(--chili-dark); }
+  .contact-card.xanhsm .ic{ background:#E4F5EC; color:#00A651; }
+  .contact-card strong{ display:block; margin-bottom:4px; font-size:1rem; }
+  .contact-card span{ color:var(--ink-soft); font-size:0.86rem; }
+
+  /* ===== Footer ===== */
+  footer.site{
+    background:var(--ink);
+    color:var(--cream);
+    padding:48px 0 100px;
+  }
+  .footer-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  footer.site .brand{ color:var(--cream); }
+  footer.site p{ color:rgba(250,243,228,0.7); font-size:0.9rem; max-width:360px; }
+  .footer-links{ display:flex; gap:20px; flex-wrap:wrap; }
+  .footer-links a{ color:rgba(250,243,228,0.85); text-decoration:none; font-size:0.92rem; font-weight:600; }
+  .footer-links a:hover{ color:var(--turmeric); }
+  .footer-note{
+    margin-top:32px;
+    padding-top:20px;
+    border-top:1px solid rgba(250,243,228,0.15);
+    font-size:0.82rem;
+    color:rgba(250,243,228,0.55);
+  }
+
+  /* ===== Sticky mobile bar ===== */
+  .mobile-bar{
+    display:none;
+    position:fixed;
+    left:0; right:0; bottom:0;
+    background:var(--cream);
+    border-top:1.5px solid var(--line);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    z-index:120;
+    box-shadow:0 -8px 20px rgba(43,36,32,0.12);
+  }
+  .mobile-bar-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+  }
+  .mobile-bar a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    text-decoration:none;
+    color:var(--ink);
+    font-size:0.72rem;
+    font-weight:700;
+    padding:6px 2px;
+    border-radius:10px;
+  }
+  .mobile-bar a svg{ width:22px; height:22px; }
+  .mobile-bar a.call{ color:var(--herb-dark); }
+  .mobile-bar a.zalo-link{ color:#0068FF; }
+  .mobile-bar a.be-link{ color:var(--chili-dark); }
+  .mobile-bar a.xanh-link{ color:#00A651; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 980px){
+    .why-grid{ grid-template-columns:1fr 1fr; }
+    .dish-grid{ grid-template-columns:1fr 1fr; }
+    .combo-grid{ grid-template-columns:1fr; }
+    .address-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr 1fr; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; }
+  }
+
+  @media (max-width: 720px){
+    nav.primary-nav{
+      position:fixed;
+      top:70px; left:0; right:0;
+      background:var(--cream);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:20px 24px 28px;
+      border-bottom:1px solid var(--line);
+      gap:16px;
+      transform:translateY(-8px);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity 0.2s ease, transform 0.2s ease;
+      max-height:calc(100vh - 70px);
+      overflow-y:auto;
+    }
+    nav.primary-nav.open{
+      opacity:1;
+      transform:translateY(0);
+      pointer-events:auto;
+    }
+    .nav-cta .btn-outline{ display:none; }
+    .menu-toggle{ display:flex; }
+    .why-grid{ grid-template-columns:1fr; }
+    .dish-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr 1fr; }
+    .mobile-bar{ display:block; }
+    body{ padding-bottom:78px; }
+    .section{ padding:52px 0; }
+    .hero{ padding-bottom:56px; }
+    .combo-card{ padding:24px; }
+    .address-card{ padding:22px; }
+    .topping-block{ padding:24px 20px; }
+    .hero-art{ padding:20px; }
+  }
+
+  @media (max-width: 480px){
+    .container{ padding-inline:16px; }
+    .nav-row{ padding-block:10px; }
+    .brand{ font-size:1.1rem; gap:8px; }
+    .brand-badge{ width:34px; height:34px; font-size:0.95rem; border-radius:10px; }
+    .hero-sub{ font-size:1.02rem; }
+    .hero-ctas .btn{ flex:1 1 auto; text-align:center; }
+    .why-card, .address-card, .combo-card{ padding:20px; }
+    .topping-block{ padding:20px 16px; }
+    .stamp{ font-size:0.82rem; padding:6px 12px; right:10px; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .mobile-bar-row{ gap:4px; }
+    .mobile-bar a{ font-size:0.66rem; }
+  }
+</style>
+<style>
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:24px;
+    transform:translate(-50%, 12px);
+    background:var(--ink);
+    color:var(--cream);
+    padding:12px 20px;
+    border-radius:999px;
+    font-size:0.9rem;
+    font-weight:600;
+    max-width:calc(100% - 32px);
+    text-align:center;
+    box-shadow:var(--shadow);
+    opacity:0;
+    transition:opacity 0.25s ease, transform 0.25s ease;
+    z-index:300;
+    pointer-events:none;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+  @media (max-width: 720px){
+    .toast{ bottom:88px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Bỏ qua, đến nội dung chính</a>
+
+<header class="site" id="siteHeader">
+  <div class="container nav-row">
+    <a class="brand" href="#top">
+      <span class="brand-badge">61</span>
+      Tiệm Cơm 61
+    </a>
+
+    <nav class="primary-nav" id="primaryNav" aria-label="Điều hướng chính">
+      <a href="#menu">Menu</a>
+      <a href="#combo">Combo</a>
+      <a href="#dia-chi">Địa chỉ</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-outline btn-sm" href="tel:0912040617">Gọi đặt cơm</a>
+      <a class="btn btn-primary btn-sm" href="#menu">Xem menu</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Mở menu điều hướng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Dành cho tân sinh viên xa nhà</p>
+        <h1>Tiệm Cơm 61<br><span>ngon như mẹ nấu</span></h1>
+        <p class="hero-sub">Tân sinh viên ơi, xa nhà rồi thì để "Cơm Nhà" lo bữa ăn cho bạn nhé! Cơm dẻo, canh nóng, món mặn đậm đà — ăn một miếng là nhớ ngay hương vị mẹ nấu.</p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#menu">📋 Xem menu &amp; giá</a>
+          <a class="btn btn-outline" href="#lien-he">🛵 Đặt hàng ngay</a>
+        </div>
+
+        <div class="status-badge" id="statusBadge" data-state="open" role="status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="statusText">Đang tải trạng thái quán…</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <span class="stamp">Nên thử!</span>
+        <div class="ticket">
+          <p class="ticket-title">Phiếu gọi món hôm nay</p>
+          <div class="ticket-row"><span>Cơm rang kim chi bò thơm nức</span><span class="price">35.000đ</span></div>
+          <div class="ticket-row"><span>Cơm gà chiên mắm</span><span class="price">35.000đ</span></div>
+          <div class="ticket-row"><span>Cơm thịt kho tàu chuẩn cơm nhà</span><span class="price">35.000đ</span></div>
+          <div class="ticket-row"><span>Cơm gà sốt vang</span><span class="price">35.000đ</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY US ===== -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Vì sao ghé Tiệm Cơm 61</p>
+        <h2>🍚 Cơm Nhà – Vị Ngon Như Mẹ Nấu 🍚</h2>
+        <p>Tân sinh viên ơi, xa nhà rồi thì để "Cơm Nhà" lo bữa ăn cho bạn nhé!</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="icon" aria-hidden="true">✨</div>
+          <h3>Vị ngon như mẹ nấu</h3>
+          <p>Cơm dẻo, canh nóng, món mặn đậm đà – ăn một miếng là nhớ ngay hương vị mẹ nấu.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon" aria-hidden="true">✨</div>
+          <h3>No căng bụng, giá 35K</h3>
+          <p>Phần ăn đầy đặn, no căng bụng mà giá chỉ 35K.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon" aria-hidden="true">✨</div>
+          <h3>FREE cơm thêm + 1 món phụ</h3>
+          <p>Ăn thoải mái, không lo đói giữa buổi học.</p>
+        </div>
+      </div>
+
+      <div class="topping-block" style="margin-top:36px;">
+        <p style="margin:0 0 10px; font-weight:700;">📍 Sinh viên năm nhất chưa quen đường xá, cứ ghé "Cơm Nhà" – gần trường, giá sinh viên, chất lượng như ở nhà.</p>
+        <p style="margin:0 0 20px; color:var(--ink-soft);">👉 Ghé ăn thử ngày đầu tiên, đảm bảo bạn sẽ quay lại mỗi ngày!</p>
+        <a class="btn btn-primary btn-sm" href="#lien-he">Ghé ăn thử ngay</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Thực đơn</p>
+        <h2>Chọn món theo bụng đói của bạn</h2>
+        <p>Đổi món mỗi ngày trong tuần — dưới đây là các món quen thuộc luôn có sẵn.</p>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="Danh mục món ăn">
+        <button class="menu-tab" role="tab" aria-selected="true" aria-controls="panel-nenthu" id="tab-nenthu" data-target="panel-nenthu">Nên thử</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-comrang" id="tab-comrang" data-target="panel-comrang">Cơm rang</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-comsuat" id="tab-comsuat" data-target="panel-comsuat">Cơm suất</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-my" id="tab-my" data-target="panel-my">Mỳ</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-anvat" id="tab-anvat" data-target="panel-anvat">Đồ ăn vặt</button>
+      </div>
+
+      <div class="menu-panel is-active" id="panel-nenthu" role="tabpanel" aria-labelledby="tab-nenthu">
+        <div class="menu-list menu-list--highlight">
+          <div class="menu-item"><span class="name">Cơm rang kim chi bò thơm nức <em class="tag">Nên thử</em></span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm gà chiên mắm</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm thịt kho tàu chuẩn cơm nhà</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm gà sốt vang</span><span class="price">35.000đ</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-comrang" role="tabpanel" aria-labelledby="tab-comrang" hidden>
+        <p class="menu-note">Bạn có thể chọn Cơm rang hoặc Cơm trắng.</p>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Cơm rang dưa xào bò</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang kim chi xào bò</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang kim chi xào thịt heo</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang dưa xào xúc xích</span><span class="price">32.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang kim chi xào xúc xích</span><span class="price">32.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang kim chi trứng ốp</span><span class="price">32.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang trứng cuộn</span><span class="price">32.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang trứng đúc thịt</span><span class="price">32.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang sụn gà sốt chua ngọt</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang gà cay Hàn Quốc</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang gà xào sả ớt</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang gà chiên</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang gà xào nấm cải</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang lườn ngỗng hun khói <em class="tag">Đặc biệt</em></span><span class="price">40.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm rang dương châu</span><span class="price">35.000đ</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-comsuat" role="tabpanel" aria-labelledby="tab-comsuat" hidden>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Cơm chuối đậu thịt</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm chả cá sốt cay</span><span class="price">32.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm thịt kho tàu</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm đậu phụ cà tím xúc xích sốt cay</span><span class="price">32.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm chả lá lốt</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Cơm thịt rang cháy cạnh</span><span class="price">40.000đ</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-my" role="tabpanel" aria-labelledby="tab-my" hidden>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Mỳ xào xúc xích</span><span class="price">32.000đ</span></div>
+          <div class="menu-item"><span class="name">Mỳ xào trứng</span><span class="price">32.000đ</span></div>
+          <div class="menu-item"><span class="name">Mỳ xào bò</span><span class="price">35.000đ</span></div>
+          <div class="menu-item"><span class="name">Mỳ trộn xúc xích</span><span class="price">25.000đ</span></div>
+          <div class="menu-item"><span class="name">Mỳ trộn bò kho</span><span class="price">25.000đ</span></div>
+          <div class="menu-item"><span class="name">Mỳ trộn tôm viên</span><span class="price">25.000đ</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-anvat" role="tabpanel" aria-labelledby="tab-anvat" hidden>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Nem chua</span><span class="price">30.000đ</span></div>
+          <div class="menu-item"><span class="name">Khoai tây chiên</span><span class="price">30.000đ</span></div>
+          <div class="menu-item"><span class="name">Khoai tây chiên lắc phômai</span><span class="price">30.000đ</span></div>
+          <div class="menu-item"><span class="name">Tôm viên, bò viên chiên</span><span class="price">30.000đ</span></div>
+          <div class="menu-item"><span class="name">Sủi cảo chiên (12 cái)</span><span class="price">30.000đ</span></div>
+          <div class="menu-item"><span class="name">Hồ lô chiên</span><span class="price">30.000đ</span></div>
+          <div class="menu-item"><span class="name">Khoai lang kén</span><span class="price">30.000đ</span></div>
+          <div class="menu-item"><span class="name">Phômai que</span><span class="price">10.000đ</span></div>
+          <div class="menu-item"><span class="name">Xúc xích</span><span class="price">10.000đ</span></div>
+        </div>
+      </div>
+
+      <div class="topping-block">
+        <h3>Topping – đồ ăn kèm</h3>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Xúc xích</span><span class="price">10.000đ</span></div>
+          <div class="menu-item"><span class="name">Dồi sụn</span><span class="price">10.000đ</span></div>
+          <div class="menu-item"><span class="name">Trứng tráng</span><span class="price">6.000đ</span></div>
+          <div class="menu-item"><span class="name">Trứng ốp</span><span class="price">6.000đ</span></div>
+          <div class="menu-item"><span class="name">Lạc rang</span><span class="price">5.000đ</span></div>
+          <div class="menu-item"><span class="name">Đậu phụ sốt cay</span><span class="price">5.000đ</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMBO ===== -->
+  <section class="section section--tight" id="combo">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Combo tiết kiệm</p>
+        <h2>Chọn combo hợp lịch của bạn</h2>
+      </div>
+      <div class="combo-grid">
+        <div class="combo-card student">
+          <p class="eyebrow2">Combo sinh viên</p>
+          <h3>No bụng cả ngày học</h3>
+          <ul>
+            <li>1 phần cơm hoặc bún tự chọn</li>
+            <li>Canh ngày + trà đá miễn phí</li>
+            <li>Giảm 5% khi đi nhóm từ 3 người</li>
+          </ul>
+          <div class="combo-price">25.000đ <small>/ phần</small></div>
+        </div>
+        <div class="combo-card office">
+          <p class="eyebrow2">Combo văn phòng</p>
+          <h3>Giao tận bàn, đúng giờ nghỉ trưa</h3>
+          <ul>
+            <li>1 món mặn đổi theo ngày + cơm/canh</li>
+            <li>1 nước uống tự chọn</li>
+            <li>Đặt trước qua Zalo, giao đúng 11h30</li>
+          </ul>
+          <div class="combo-price">35.000đ <small>/ phần</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ĐỊA CHỈ ===== -->
+  <section class="section" id="dia-chi">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Địa chỉ</p>
+        <h2>Ghé quán hoặc đặt giao tận nơi</h2>
+      </div>
+      <div class="address-grid">
+        <div class="address-card">
+          <div class="info-row">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <div>
+              <strong>Địa chỉ</strong>
+              <span>61 ngõ 124 Vĩnh Tuy, Hà Nội</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </span>
+            <div>
+              <strong>Giờ mở cửa</strong>
+              <span>9h30 – 21h00, tất cả các ngày trong tuần</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20c2-4 4-6 8-6s6 2 8 6"/><circle cx="12" cy="8" r="4"/></svg>
+            </span>
+            <div>
+              <strong>Sức chứa</strong>
+              <span>Khoảng 30 chỗ ngồi, có bàn nhóm cho đi đông người</span>
+            </div>
+          </div>
+          <a class="btn btn-primary btn-sm" style="margin-top:16px;" href="https://www.google.com/maps/search/?api=1&query=61+ng%C3%B5+124+V%C4%A9nh+Tuy%2C+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener">Chỉ đường trên Google Maps</a>
+        </div>
+
+        <div class="map-wrap">
+          <iframe
+            title="Bản đồ vị trí Tiệm Cơm 61"
+            src="https://maps.google.com/maps?q=61+ng%C3%B5+124+V%C4%A9nh+Tuy%2C+H%C3%A0+N%E1%BB%99i&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIÊN HỆ ===== -->
+  <section class="section section--tight" id="lien-he">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Liên hệ &amp; đặt hàng</p>
+        <h2>Chọn cách tiện nhất cho bạn</h2>
+        <p>Gọi điện, nhắn Zalo, hoặc đặt qua ứng dụng giao đồ ăn quen thuộc.</p>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-card phone" href="tel:0912040617">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
+          </span>
+          <strong>Gọi điện</strong>
+          <span>091 204 0617</span>
+        </a>
+        <a class="contact-card zalo" href="https://zalo.me/0912040617" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.8 7.3L4 20l1.3-4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+          </span>
+          <strong>Zalo</strong>
+          <span>Nhắn đặt cơm</span>
+        </a>
+        <a class="contact-card fb" href="https://www.facebook.com/hoang.lan.9469" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg>
+          </span>
+          <strong>Facebook</strong>
+          <span>Tiệm Cơm 61</span>
+        </a>
+        <a class="contact-card be" href="https://food.be.com.vn/resto?id=138477&af_siteid=1440565902&pid=af_app_invites&shortlink=p3eg559r&af_referrer_customer_id=4697127&source_caller=sdk&af_referrer_uid=1725255164580-7104169&af_dp=xyz.be.customer://food/merchant?id=138477&af_force_deeplink=true" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M4 18h1l1.5-7.5H16L18.5 15H19M6.5 10.5 8 6h5l2 4.5"/></svg>
+          </span>
+          <strong>Đặt qua Be</strong>
+          <span>Giao tận nơi</span>
+        </a>
+      </div>
+      <p style="color:var(--ink-soft); font-size:0.85rem; margin-top:16px;">* Số điện thoại, Zalo, Facebook, Be và Xanh SM ở trên là thông tin thật của quán.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-row">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-badge">61</span>
+          Tiệm Cơm 61
+        </a>
+        <p>Cơm nhà giữa lòng phố — điểm dừng chân quen thuộc cho bữa trưa của sinh viên và dân văn phòng.</p>
+      </div>
+      <nav class="footer-links" aria-label="Liên kết chân trang">
+        <a href="#menu">Menu</a>
+        <a href="#combo">Combo</a>
+        <a href="#dia-chi">Địa chỉ</a>
+        <a href="#lien-he">Liên hệ</a>
+        <a href="https://zalo.me/0912040617" target="_blank" rel="noopener">Zalo</a>
+        <a href="https://www.facebook.com/hoang.lan.9469" target="_blank" rel="noopener">Facebook</a>
+      </nav>
+    </div>
+    <p class="footer-note">© 2026 Tiệm Cơm 61. 61 ngõ 124 Vĩnh Tuy, Hà Nội — mở cửa 9h30 – 21h00 hằng ngày.</p>
+  </div>
+</footer>
+
+<!-- ===== Sticky mobile bar ===== -->
+<div class="mobile-bar" aria-label="Thao tác nhanh">
+  <div class="mobile-bar-row">
+    <a class="call" href="tel:0912040617">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
+      Gọi
+    </a>
+    <a class="zalo-link" href="https://zalo.me/0912040617" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.8 7.3L4 20l1.3-4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+      Zalo
+    </a>
+    <a class="be-link" href="https://food.be.com.vn/resto?id=138477&af_siteid=1440565902&pid=af_app_invites&shortlink=p3eg559r&af_referrer_customer_id=4697127&source_caller=sdk&af_referrer_uid=1725255164580-7104169&af_dp=xyz.be.customer://food/merchant?id=138477&af_force_deeplink=true" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M4 18h1l1.5-7.5H16L18.5 15H19M6.5 10.5 8 6h5l2 4.5"/></svg>
+      Be
+    </a>
+    <a class="xanh-link" href="https://xanhsmngon.onelink.me/14WJ/4dr2qpdn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c4 3 7 6 7 10a7 7 0 0 1-14 0c0-4 3-7 7-10Z"/></svg>
+      Xanh SM
+    </a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- Sticky header shadow on scroll ---- */
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){
+    if(window.scrollY > 12){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- Mobile nav toggle ---- */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('primaryNav');
+  toggle.addEventListener('click', function(){
+    var isOpen = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---- Menu category tabs ---- */
+  var tabs = document.querySelectorAll('.menu-tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', 'false'); });
+      tab.setAttribute('aria-selected', 'true');
+
+      document.querySelectorAll('.menu-panel').forEach(function(panel){
+        panel.classList.remove('is-active');
+        panel.setAttribute('hidden', '');
+      });
+      var target = document.getElementById(tab.getAttribute('data-target'));
+      target.classList.add('is-active');
+      target.removeAttribute('hidden');
+    });
+  });
+
+  /* ---- Live "quán đang đông/vắng" status, based on time of day ---- */
+  var badge = document.getElementById('statusBadge');
+  var statusText = document.getElementById('statusText');
+
+  function updateStatus(){
+    var now = new Date();
+    var h = now.getHours() + now.getMinutes() / 60;
+    var openHour = 9.5, closeHour = 21;
+    var state, text;
+
+    if(h < openHour || h >= closeHour){
+      state = 'closed';
+      text = 'Quán đã đóng cửa — hẹn gặp lại lúc 9h30 sáng mai 🌙';
+    } else if((h >= 11 && h < 13) || (h >= 17 && h < 19)){
+      state = 'busy';
+      text = 'Đang giờ cao điểm, hơi đông khách — tranh thủ ghé sớm 🔥';
+    } else {
+      state = 'open';
+      text = 'Quán đang vắng, ghé ngay kẻo hết món ngon ✅';
+    }
+
+    badge.setAttribute('data-state', state);
+    statusText.textContent = text;
+  }
+
+  updateStatus();
+  setInterval(updateStatus, 60000);
+
+  /* ---- Internal anchor links: always scroll within this page,
+     never let the surrounding viewer resolve "#..." against its own URL ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var hash = link.getAttribute('href');
+      if(hash.length < 2) return;
+      var target = document.getElementById(hash.slice(1));
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if(history.pushState){ history.pushState(null, '', hash); }
+      }
+    });
+  });
+
+  /* ---- "Gọi đặt cơm" / phone buttons: give visible feedback every time,
+     and actively trigger the call instead of only relying on default
+     <a href="tel:"> behaviour (some embedded viewers/sandboxes block it). ---- */
+  function showToast(msg){
+    var toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+    requestAnimationFrame(function(){ toast.classList.add('show'); });
+    setTimeout(function(){
+      toast.classList.remove('show');
+      setTimeout(function(){ toast.remove(); }, 300);
+    }, 2600);
+  }
+
+  document.querySelectorAll('a[href^="tel:"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var number = link.getAttribute('href').replace('tel:', '');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(number).catch(function(){});
+      }
+      showToast('Đang gọi ' + number + ' — nếu máy không tự mở, số đã được sao chép để bạn gọi thủ công.');
+      // Actively trigger the call in addition to the default browser behaviour,
+      // in case the surrounding page/iframe swallows the click.
+      window.setTimeout(function(){
+        window.location.href = 'tel:' + number;
+      }, 0);
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
